@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Calificaciones</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <h1>Calculadora de Calificaciones</h1>
+      <p>Universidad de Córdoba</p>
+    </div>
+    <nav class="app-nav">
+      <button class="nav-btn active" data-section="estudiantes">Estudiantes</button>
+      <button class="nav-btn" data-section="configuracion">Configuración</button>
+      <button class="nav-btn" data-section="ayuda">Ayuda</button>
+    </nav>
+  </header>
+
+  <main class="app-main">
+    <section id="estudiantes" class="section active">
+      <div class="section-header">
+        <h2>Gestión de Estudiantes</h2>
+        <button id="btnAgregar" class="btn primary">Agregar Estudiante</button>
+      </div>
+      <div class="panel resumen">
+        <span id="totalEstudiantes">0 estudiantes</span>
+        <span id="porcentajesActuales">Porcentajes: 30%, 30%, 40%</span>
+      </div>
+      <div id="listaEstudiantes" class="cards-grid"></div>
+    </section>
+
+    <section id="configuracion" class="section">
+      <div class="section-header">
+        <h2>Configuración Académica</h2>
+      </div>
+      <div class="panel form-panel">
+        <h3>Porcentajes de cortes</h3>
+        <form id="formPorcentajes" class="form-grid">
+          <label>
+            Corte 1
+            <input type="number" id="porcCorte1" min="0" max="100" step="1" value="30" required />
+          </label>
+          <label>
+            Corte 2
+            <input type="number" id="porcCorte2" min="0" max="100" step="1" value="30" required />
+          </label>
+          <label>
+            Corte 3
+            <input type="number" id="porcCorte3" min="0" max="100" step="1" value="40" required />
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="btn primary">Guardar porcentajes</button>
+            <span id="mensajePorcentaje" class="texto-error"></span>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel form-panel">
+        <h3>Importar / Exportar</h3>
+        <input type="file" id="inputCsv" accept=".csv" />
+        <div class="form-actions">
+          <button id="btnExportar" class="btn secondary">Exportar CSV</button>
+          <button id="btnLimpiar" class="btn danger">Limpiar Todo</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="ayuda" class="section">
+      <div class="section-header">
+        <h2>Ayuda</h2>
+      </div>
+      <div class="panel ayuda-panel">
+        <h3>Instrucciones</h3>
+        <ul>
+          <li>Agrega estudiantes con nombre, código y notas de corte.</li>
+          <li>Configura porcentajes que sumen 100% para calcular la definitiva.</li>
+          <li>Las notas deben estar entre 0.00 y 5.00.</li>
+          <li>Puedes importar y exportar los datos en formato CSV.</li>
+        </ul>
+        <h3>Formato CSV</h3>
+        <pre>nombre,codigo,corte1,corte2,corte3</pre>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Nuevo estudiante</h3>
+        <button id="btnCerrarModal" class="close-btn">×</button>
+      </div>
+      <form id="formEstudiante" class="form-grid">
+        <label>
+          Nombre
+          <input type="text" id="nombre" required maxlength="100" />
+        </label>
+        <label>
+          Código
+          <input type="text" id="codigo" required maxlength="20" />
+        </label>
+        <label>
+          Corte 1
+          <input type="number" id="corte1" min="0" max="5" step="0.01" />
+        </label>
+        <label>
+          Corte 2
+          <input type="number" id="corte2" min="0" max="5" step="0.01" />
+        </label>
+        <label>
+          Corte 3
+          <input type="number" id="corte3" min="0" max="5" step="0.01" />
+        </label>
+        <span id="mensajeEstudiante" class="texto-error"></span>
+        <div class="form-actions modal-actions">
+          <button type="submit" class="btn primary">Guardar estudiante</button>
+          <button type="button" id="btnCancelar" class="btn secondary">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="script.js"></script>
+</body>
+</html>
